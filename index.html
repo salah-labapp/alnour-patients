@@ -54,6 +54,24 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;
 .hero2 .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 48%,rgba(255,255,255,.06) 54%,transparent 72%);transform:translateX(-130%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}.hero img{width:72px;height:72px;border-radius:50%;border:3px solid #f5b301}
 body{background:#fff7fb}
+.pz-fab{position:fixed;inset-inline-start:10px;bottom:90px;width:78px;height:78px;border-radius:50%;border:3px solid #fff;z-index:70;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;font-family:inherit;font-weight:800;font-size:11px;line-height:1.15;text-align:center;background:radial-gradient(circle at 32% 26%,#38e394,#00b56a 46%,#007f52 100%);box-shadow:0 8px 20px rgba(0,127,82,.45),0 0 0 6px rgba(0,181,106,.18);animation:pzpulse 2.4s ease-in-out infinite}
+@keyframes pzpulse{0%,100%{box-shadow:0 8px 20px rgba(0,127,82,.45),0 0 0 6px rgba(0,181,106,.18)}50%{box-shadow:0 10px 24px rgba(0,127,82,.55),0 0 0 15px rgba(0,181,106,.07)}}
+.pz-fab .s{display:block;font-size:19px;line-height:1}
+.pz-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px}
+.pz-modal[hidden]{display:none}
+.pz-back{position:absolute;inset:0;background:rgba(42,18,55,.58)}
+.pz-sheet{position:relative;width:100%;max-width:330px;background:#fff;border-radius:18px;padding:16px 16px 14px;border:1px solid #f2d3da;box-shadow:0 18px 50px rgba(42,18,55,.38);animation:pzin .18s ease-out}
+@keyframes pzin{from{transform:scale(.94);opacity:.55}to{transform:scale(1);opacity:1}}
+.pz-x{position:absolute;top:6px;inset-inline-end:6px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(110,27,60,.07);color:#6e1b3c;font-size:20px;line-height:1;cursor:pointer}
+.pz-h{display:flex;align-items:center;gap:8px;font-weight:800;color:#6e1b3c;font-size:1.02rem;margin:0 0 4px;padding-inline-end:30px}
+.pz-h .b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#6e1b3c;color:#fff;font-size:.95rem;flex:none}
+.pz-cond{display:block;margin:2px 0 8px;color:#c2182b;font-weight:800;font-size:1rem;line-height:1.4}
+.pz-cond span{font-size:.88rem;font-weight:700;opacity:.92}
+.pz-sheet p{margin:0 0 8px;color:#6b5a62;font-size:.9rem;line-height:1.5}
+.pz-sheet p.cl{color:#6e1b3c;font-weight:700}
+.pz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pz-wa{background:#1f6f4a;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.92rem;text-decoration:none;display:inline-block}
+.pz-num{color:#6b5a62;font-size:.86rem;direction:ltr}
 .sharebtn{background:linear-gradient(120deg,#f5b301,#ff8f00);color:#2a1237;font-size:18px;padding:16px;box-shadow:0 4px 12px rgba(245,179,1,.45)}.stars{display:flex;gap:6px;justify-content:center;margin:12px 0;direction:ltr}.star{background:none;border:0;padding:2px;cursor:pointer}.star svg{fill:#fff;stroke:#f5b301;stroke-width:1.6}.star.on svg{fill:#f5b301}</style>
 <meta property="og:title" content="معامل النور الطبية">
 <meta property="og:description" content="اعرف سعر أي تحليل واحجز ميعادك من موبايلك - تطبيق معامل النور الطبية">
@@ -95,14 +113,17 @@ body{background:#fff7fb}
 <div id="guide" hidden><div class="gbox"><h2>طريقة تثبيت التطبيق</h2><div id="guideBody"></div><button id="guideApk" type="button" hidden>تحميل التطبيق (APK)</button><button id="guideCopy" type="button" hidden>انسخ الرابط</button><button id="guideClose" type="button">تمام، فهمت</button></div></div>
 <div id="installStrip"><button id="installAgain" type="button">ثبّت التطبيق على موبايلك (مجاني)</button></div>
 <main id="view"></main>
+<button class="pz-fab" id="pzFab" type="button" aria-label="اعرض عرض تحليل فيتامين د"><span class="s">★</span>عرض<br>فيتامين د</button>
+<div class="pz-modal" id="pzModal" hidden></div>
+
 <nav class="tabs" id="tabs">
 <a href="#/" data-r="/">الرئيسية</a><a href="#/prices" data-r="/prices">الأسعار</a><a href="#/book" data-r="/book">حجز</a><a href="#/rx" data-r="/rx">الروشتة</a><a href="#/contact" data-r="/contact">اتصل</a>
 </nav>
 <script>window.LAB = {
   name: "معامل النور الطبية",
-  phone: "01559044096",
-  phone2: "01027238272", // رقم واتساب فرع ميت فارس
-  waNumber: "201559044096", // الصيغة الدولية لمصر بدون صفر وبدون +
+  phone: "01027238272",
+  phone2: "", // فاضي: رقم فرع ميت فارس بقى نفس رقم التواصل الأساسي
+  waNumber: "201027238272", // الصيغة الدولية لمصر بدون صفر وبدون +
   hours: "يوميًا"
 };
 </script><script>// المصدر: ليست عليوه (Drive). الأسعار بالجنيه المصري.
@@ -128,7 +149,7 @@ function pngBlob(f){return new Promise((res,rej)=>{const i=new Image();i.onload=
 const routes={
 '/':()=>`<div class="hero2" aria-label="معامل النور"><i class="sl-a"></i><i class="sl-b b"></i><i class="sl-c c"></i><i class="sl-d d"></i><div class="sheen"></div></div><div class="card hero"><img alt="" src="${document.querySelector('.top img').src}"><div><b>أهلاً بيك في ${L.name}</b><p class="note">اعرف سعر أي تحليل، احجز موعد، ابعت الروشتة، أو كلمنا على واتساب.</p></div></div>
 <div class="grid"><a class="big" href="#/prices"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>أسعار التحاليل</a><a class="big" href="#/book"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>احجز موعد</a><a class="big" href="#/rx"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>ابعت الروشتة</a><a class="big" href="${waLink('السلام عليكم، عايز أستفسر من معامل النور')}" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg></span>واتساب</a></div>
-<button class="btn sharebtn" id="shareapp" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك التطبيق مع أصحابك وأهلك</button><div class="ok" id="sharemsg"></div><a class="btn alt" href="#/feedback">قيّم المعمل وشاركنا رأيك</a><a class="btn alt" href="tel:${L.phone}">اتصل ${L.phone}</a><a class="btn yt" href="https://www.youtube.com/@AlNourLabs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>قناتنا على يوتيوب</a><a class="btn fb" href="https://www.facebook.com/profile.php?id=100088356564752" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.5V21z"/></svg>تابعنا على فيسبوك</a>`,
+<button class="btn sharebtn" id="shareapp" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك التطبيق مع أصحابك وأهلك</button><div class="ok" id="sharemsg"></div><a class="btn alt" href="#/feedback">قيّم المعمل وشاركنا رأيك</a><a class="btn alt" href="tel:${L.phone}">اتصل ${L.phone}</a><a class="btn yt" href="https://www.youtube.com/@AlNourLabs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>قناتنا على يوتيوب</a><a class="btn fb" href="https://www.facebook.com/profile.php?id=100088356564752" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.5V21z"/></svg>تابعنا على فيسبوك</a><a class="btn alt" href="https://salah-labapp.github.io/alnour-site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>زور موقعنا الإلكتروني</a>`,
 '/prices':()=>{
  return `<div class="qwrap"><input id="q" type="search" placeholder="ابحث بالعربي أو بالإنجليزي..." value="${esc(state.q)}" autocomplete="off"><button type="button" class="qx" id="qx" aria-label="مسح البحث" ${state.q.trim()?'':'hidden'}>✕</button></div>
 <div class="card" id="list"></div><div id="selbar"></div>`},
@@ -210,7 +231,7 @@ function bind(r){
   $('#rxs').onclick=()=>{const f=state.rxFile;if(!f){$('#rxerr').textContent='صوّر الروشتة الأول أو اختارها من المعرض.';return}
    const text='السلام عليكم، دي صورة الروشتة من تطبيق '+L.name;let canShare=false;
    try{canShare=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
-   if(canShare){navigator.share({files:[f],text}).then(()=>{$('#rxerr').textContent='';$('#rxok').textContent='تأكد إنك اخترت معمل النور (01559044096) وضغطت إرسال.'}).catch(e=>{if(e&&e.name==='AbortError')return;fallback('المشاركة المباشرة مش شغالة على جهازك.')});return}
+   if(canShare){navigator.share({files:[f],text}).then(()=>{$('#rxerr').textContent='';$('#rxok').textContent='تأكد إنك اخترت معمل النور ('+L.phone+') وضغطت إرسال.'}).catch(e=>{if(e&&e.name==='AbortError')return;fallback('المشاركة المباشرة مش شغالة على جهازك.')});return}
    fallback('جهازك مش بيدعم المشاركة المباشرة للصور.')};
   function fallback(why){$('#rxok').textContent='';$('#rxerr').innerHTML=why+' اتبع الخطوات: 1) اضغط "حفظ الصورة على الموبايل". 2) اضغط "افتح محادثة واتساب المعمل". 3) في المحادثة اضغط المشبك واختار الصورة وابعتها.';
    try{if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'image/png':pngBlob(state.rxFile)})]).catch(()=>{})}catch(e){}
@@ -220,6 +241,25 @@ function bind(r){
 function render(){const r=(location.hash.replace('#','')||'/');const f=routes[r]||routes['/'];const k=routes[r]?r:'/';
  document.body.className='bg-'+({'/':'home','/prices':'prices','/book':'book','/rx':'rx','/contact':'contact','/feedback':'contact'}[k]);view.innerHTML=f();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===k));bind(k);window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();
+(function(){
+ var fab=document.getElementById('pzFab'),mod=document.getElementById('pzModal');
+ if(!fab||!mod)return;
+ function cardHtml(){return `<div class="pz-sheet" role="dialog" aria-modal="true" aria-label="عرض المعمل">
+<button class="pz-x" id="pzX" type="button" aria-label="إغلاق العرض">×</button>
+<div class="pz-h"><span class="b">★</span> تحليل فيتامين د بنص التمن</div>
+<div class="pz-cond">العرض لأول ٢٠ حالة بس<br><span>في كل الفروع</span></div>
+<p>فرصة تطمن على فيتامين د عندك وتعرف لو محتاج تعوّضه.</p>
+<p class="cl">صوّر الشاشة دي وابعتها على واتساب المعمل، وهنحجزلك العرض.</p>
+<div class="pz-row"><a class="pz-wa" href="${waLink('السلام عليكم، عايز أستفيد من عرض تحليل فيتامين د بنص التمن')}" target="_blank" rel="noopener">ابعت الصورة على واتساب</a><span class="pz-num">${L.waNumber.replace(/^20/,'0')}</span></div>
+</div>`}
+ function close(){mod.hidden=true;mod.innerHTML='';document.body.style.overflow=''}
+ function open(){mod.innerHTML='<div class="pz-back"></div>'+cardHtml();mod.hidden=false;document.body.style.overflow='hidden';
+  var b=mod.querySelector('.pz-back'),x=mod.querySelector('#pzX');
+  if(b)b.onclick=close; if(x)x.onclick=close}
+ fab.onclick=open;
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mod.hidden)close()});
+})();
+
 
 /* ===== أسعار التحاليل من شيت المعمل (تحديث تلقائي) =====
    التطبيق بيفتح بالقائمة المدفونة على طول، وبعد كده بيجيب القائمة الحية من الشيت.
