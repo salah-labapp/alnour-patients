@@ -1,5 +1,5 @@
 // خدمة العمل دون اتصال - معامل النور الطبية
-const V = 'alnour-v12';
+const V = 'alnour-v13';
 const SHELL = ['./', 'index.html', 'bg.css', 'slider.css', 'slider2.css', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {

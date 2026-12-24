@@ -72,7 +72,20 @@ body{background:#fff7fb}
 .pz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .pz-wa{background:#1f6f4a;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.92rem;text-decoration:none;display:inline-block}
 .pz-num{color:#6b5a62;font-size:.86rem;direction:ltr}
-.sharebtn{background:linear-gradient(120deg,#f5b301,#ff8f00);color:#2a1237;font-size:18px;padding:16px;box-shadow:0 4px 12px rgba(245,179,1,.45)}.stars{display:flex;gap:6px;justify-content:center;margin:12px 0;direction:ltr}.star{background:none;border:0;padding:2px;cursor:pointer}.star svg{fill:#fff;stroke:#f5b301;stroke-width:1.6}.star.on svg{fill:#f5b301}</style>
+.sharebtn{background:linear-gradient(120deg,#f5b301,#ff8f00);color:#2a1237;font-size:18px;padding:16px;box-shadow:0 4px 12px rgba(245,179,1,.45)}.stars{display:flex;gap:6px;justify-content:center;margin:12px 0;direction:ltr}.star{background:none;border:0;padding:2px;cursor:pointer}.star svg{fill:#fff;stroke:#f5b301;stroke-width:1.6}.star.on svg{fill:#f5b301}
+.card.pkg-hero{background:linear-gradient(120deg,#7b2cbf,#e0218a)!important;color:#fff!important;border:0!important}
+.card.pkg-hero b{color:#fff}
+.pkg{background:#fff;border:1px solid #f1d3e8;border-radius:14px;padding:14px;margin-bottom:12px}
+.pkg-name{font-size:17px;color:#5a1e86;display:block;margin:8px 0 4px}
+.pkg-kind{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(120deg,#7b2cbf,#e0218a);border-radius:999px;padding:3px 10px}
+.pkg-sub{font-size:13px;color:#6a4a66;margin-bottom:8px}
+.pkg ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pkg li{background:#f7e9f4;color:#5a1e86;border-radius:8px;padding:4px 9px;font-size:12px;line-height:1.5}
+.pkg-price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;border-top:1px dashed #f1d3e8;padding-top:10px}
+.pkg .now{font-size:22px;font-weight:800;color:#5a1e86}
+.pkg .was{color:#8a6a84;text-decoration:line-through;font-size:13px}
+.pkg .save{font-size:12px;font-weight:700;color:#1f6f4a;background:#e8f5ee;border-radius:999px;padding:3px 9px}
+</style>
 <meta property="og:title" content="معامل النور الطبية">
 <meta property="og:description" content="اعرف سعر أي تحليل واحجز ميعادك من موبايلك - تطبيق معامل النور الطبية">
 <meta property="og:type" content="website">
@@ -313,11 +326,61 @@ function prep(file){return new Promise((res,rej)=>{const img=new Image();const u
 function pngBlob(f){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);c.toBlob(b=>b?res(b):rej())};i.onerror=rej;i.src=URL.createObjectURL(f)})}
 const routes={
 '/':()=>`<div class="hero2" aria-label="معامل النور"><i class="sl-a"></i><i class="sl-b b"></i><i class="sl-c c"></i><i class="sl-d d"></i><div class="sheen"></div></div><div class="card hero"><img alt="" src="${document.querySelector('.top img').src}"><div><b>أهلاً بيك في ${L.name}</b><p class="note">اعرف سعر أي تحليل، احجز موعد، ابعت الروشتة، أو كلمنا على واتساب.</p></div></div>
-<div class="grid"><a class="big" href="#/prices"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>أسعار التحاليل</a><a class="big" href="#/book"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>احجز موعد</a><a class="big" href="#/rx"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>ابعت الروشتة</a><a class="big" href="${waLink('السلام عليكم، عايز أستفسر من معامل النور')}" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg></span>واتساب</a></div>
+<div class="grid"><a class="big" href="#/prices"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg></span>أسعار التحاليل</a><a class="big" href="#/offers"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 12 22l-9-9V4h9z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span>الباقات والعروض</a><a class="big" href="#/book"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>احجز موعد</a><a class="big" href="#/rx"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>ابعت الروشتة</a><a class="big" href="${waLink('السلام عليكم، عايز أستفسر من معامل النور')}" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e0218a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg></span>واتساب</a></div>
 <button class="btn sharebtn" id="shareapp" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك التطبيق مع أصحابك وأهلك</button><div class="ok" id="sharemsg"></div><a class="btn alt" href="#/feedback">قيّم المعمل وشاركنا رأيك</a><a class="btn alt" href="tel:${L.phone}">اتصل ${L.phone}</a><a class="btn yt" href="https://www.youtube.com/@AlNourLabs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>قناتنا على يوتيوب</a><a class="btn fb" href="https://www.facebook.com/profile.php?id=100088356564752" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.5V21z"/></svg>تابعنا على فيسبوك</a><a class="btn alt" href="https://salah-labapp.github.io/alnour-site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>زور موقعنا الإلكتروني</a>`,
 '/prices':()=>{
- return `<div class="qwrap"><input id="q" type="search" placeholder="ابحث بالعربي أو بالإنجليزي..." value="${esc(state.q)}" autocomplete="off"><button type="button" class="qx" id="qx" aria-label="مسح البحث" ${state.q.trim()?'':'hidden'}>✕</button></div>
+ return `<a class="btn" href="#/offers" style="margin:0 0 12px">شوف باقات التحاليل والعروض (٦ باقات بسعر واحد)</a><div class="qwrap"><input id="q" type="search" placeholder="ابحث بالعربي أو بالإنجليزي..." value="${esc(state.q)}" autocomplete="off"><button type="button" class="qx" id="qx" aria-label="مسح البحث" ${state.q.trim()?'':'hidden'}>✕</button></div>
 <div class="card" id="list"></div><div id="selbar"></div>`},
+'/offers':()=>`<div class="card pkg-hero"><b style="font-size:18px">باقات وعروض معامل النور</b><div style="font-size:13px;opacity:.92;margin-top:4px">٦ باقات تحاليل بسعر واحد، أوفر من سعر التحاليل لوحدها. العرض ساري لحد إشعار آخر.</div></div>
+<div class="pkg">
+  <div><span class="pkg-kind">فحص دوري سنوي</span></div>
+  <b class="pkg-name">1. باقة «اطمّن على نفسك»</b>
+  <div class="pkg-sub">الاطمئنان السنوي الاقتصادي — 9 تحليل</div>
+  <ul><li>صورة دم كاملة (CBC)</li><li>سكر الدم (جلوكوز)</li><li>كرياتينين</li><li>يوريا الدم</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>كوليسترول كلي</li><li>تحليل بول</li><li>تحليل براز</li></ul>
+  <div class="pkg-price"><span class="now">300 جنيه</span><span class="was">500 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A7%D8%B7%D9%85%D9%91%D9%86%20%D8%B9%D9%84%D9%89%20%D9%86%D9%81%D8%B3%D9%83%C2%BB%20%D8%A8%D9%80300%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</div>
+<div class="pkg">
+  <div><span class="pkg-kind">متابعة مزمنة</span></div>
+  <b class="pkg-name">2. باقة «صحتك في أمان»</b>
+  <div class="pkg-sub">الأمراض المزمنة (سكر وضغط وكلى) — 11 تحليل</div>
+  <ul><li>السكر التراكمي HbA1c</li><li>سكر الدم (جلوكوز)</li><li>كرياتينين</li><li>معدل ترشيح الكلى eGFR</li><li>يوريا الدم</li><li>زلال دقيق في البول (ميكروألبيومين)</li><li>صورة الدهون الكاملة</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>حمض اليوريك في الدم</li><li>تحليل بول</li></ul>
+  <div class="pkg-price"><span class="now">750 جنيه</span><span class="was">1130 جنيه</span><span class="save">وفّر 34٪</span></div>
+  <a class="btn wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%B5%D8%AD%D8%AA%D9%83%20%D9%81%D9%8A%20%D8%A3%D9%85%D8%A7%D9%86%C2%BB%20%D8%A8%D9%80750%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</div>
+<div class="pkg">
+  <div><span class="pkg-kind">هرمونات وفيتامينات</span></div>
+  <b class="pkg-name">3. باقة «صحة حواء»</b>
+  <div class="pkg-sub">صحة السيدات — 9 تحليل</div>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فيريتين (مخزون الحديد)</li><li>فيتامين د</li><li>هرمونات الغدة (T3 - T4 - TSH)</li><li>برولاكتين</li><li>هرمون FSH</li><li>هرمون LH</li><li>هرمون استراديول (E2)</li><li>كالسيوم كلي</li></ul>
+  <div class="pkg-price"><span class="now">1098 جنيه</span><span class="was">1830 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%B5%D8%AD%D8%A9%20%D8%AD%D9%88%D8%A7%D8%A1%C2%BB%20%D8%A8%D9%801098%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</div>
+<div class="pkg">
+  <div><span class="pkg-kind">فحص ما قبل الزواج</span></div>
+  <b class="pkg-name">4. باقة «بداية جديدة»</b>
+  <div class="pkg-sub">تحاليل قبل الجواز — 12 تحليل</div>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فصيلة الدم + Rh</li><li>سكر الدم (جلوكوز)</li><li>هيموجلوبين الدم (Hb)</li><li>كرياتينين</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>هرمونات الغدة (T3 - T4 - TSH)</li><li>هرمون تستوستيرون</li><li>برولاكتين</li><li>هرمون FSH</li><li>هرمون LH</li></ul>
+  <div class="pkg-price"><span class="now">846 جنيه</span><span class="was">1410 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%C2%BB%20%D8%A8%D9%80846%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</div>
+<div class="pkg">
+  <div><span class="pkg-kind">ما قبل الجراحة</span></div>
+  <b class="pkg-name">5. باقة «جاهز للعملية»</b>
+  <div class="pkg-sub">تحاليل ما قبل العمليات — 12 تحليل</div>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فصيلة الدم + Rh</li><li>سكر الدم (جلوكوز)</li><li>كرياتينين</li><li>يوريا الدم</li><li>إنزيم الكبد ALT</li><li>إنزيم الكبد AST</li><li>بيليروبين كلي (صفراء كلية)</li><li>صوديوم الدم</li><li>بوتاسيوم الدم</li><li>تحليل بول</li><li>زمن البروثرومبين (PT / INR)</li></ul>
+  <div class="pkg-price"><span class="now">642 جنيه</span><span class="was">1070 جنيه</span><span class="save">وفّر 40٪</span></div>
+  <a class="btn wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A9%C2%BB%20%D8%A8%D9%80642%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</div>
+<div class="pkg">
+  <div><span class="pkg-kind">تعب وإجهاد مزمن</span></div>
+  <b class="pkg-name">6. باقة «طاقتك فين؟»</b>
+  <div class="pkg-sub">التعب المزمن والفيتامينات والغدة — 10 تحليل</div>
+  <ul><li>صورة دم كاملة (CBC)</li><li>فيريتين (مخزون الحديد)</li><li>حديد الدم</li><li>فيتامين د</li><li>فيتامين ب12</li><li>هرمونات الغدة (T3 - T4 - TSH)</li><li>مغنيسيوم الدم</li><li>كالسيوم كلي</li><li>بروتين سي التفاعلي (CRP)</li><li>سرعة ترسيب الدم (ESR)</li></ul>
+  <div class="pkg-price"><span class="now">1250 جنيه</span><span class="was">2000 جنيه</span><span class="save">وفّر 38٪</span></div>
+  <a class="btn wa" href="https://wa.me/20159044096?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%C2%AB%D8%B7%D8%A7%D9%82%D8%AA%D9%83%20%D9%81%D9%8A%D9%86%D8%9F%C2%BB%20%D8%A8%D9%801250%20%D8%AC%D9%86%D9%8A%D9%87">احجز الباقة على واتساب</a>
+</div>
+<div class="card"><b>ملاحظة</b><div class="note">الأسعار بالجنيه المصري، والعرض في كل الفروع. سعر الباقة للتحاليل المكتوبة فيها مرة واحدة، وأي تحليل برّا الباقة بيتحسب بسعره العادي.</div></div>`,
 '/book':()=>`<div class="card"><label>الاسم</label><input id="bn" placeholder="اسمك"><label>التاريخ</label><input id="bd" type="date"><label>الساعة المناسبة (المعمل مفتوح من 8 صباحًا حتى 10 مساءً، والجمعة إجازة)</label><select id="bt"></select>
 <label>ملاحظات (اختياري)</label><textarea id="bnote" rows="2" placeholder="مثال: تحليل صائم، زيارة منزلية..."></textarea>
 <div class="note" id="btests"></div><div class="err" id="berr"></div><a class="btn wa" id="bsend" href="#">أرسل طلب الحجز على واتساب</a></div>`,
@@ -404,7 +467,7 @@ function bind(r){
  }
 }
 function render(){const r=(location.hash.replace('#','')||'/');const f=routes[r]||routes['/'];const k=routes[r]?r:'/';
- document.body.className='bg-'+({'/':'home','/prices':'prices','/book':'book','/rx':'rx','/contact':'contact','/feedback':'contact'}[k]);view.innerHTML=f();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===k));bind(k);window.scrollTo(0,0)}
+ document.body.className='bg-'+({'/':'home','/prices':'prices','/book':'book','/rx':'rx','/contact':'contact','/feedback':'contact','/offers':'prices'}[k]);view.innerHTML=f();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===k));bind(k);window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);render();
 (function(){
  var fab=document.getElementById('pzFab'),mod=document.getElementById('pzModal');
