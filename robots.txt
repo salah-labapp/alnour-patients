@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salah-labapp.github.io/alnour-patients/sitemap.xml
