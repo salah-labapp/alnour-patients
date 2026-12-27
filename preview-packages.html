@@ -243,6 +243,7 @@ window.addEventListener('hashchange',s);s();});</script>
 .pkghero{background:linear-gradient(135deg,#3B1B6B,#5B2F9E);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px}
 .pkghero b{display:block;font-size:18px!important;font-weight:800;margin-bottom:4px;color:#fff}
 .pkghero .pkghero-s{font-size:12.5px!important;line-height:1.7;opacity:.94}
+.pkghero .pkghero-n{margin-top:9px;font-size:12px!important;font-weight:700;background:rgba(255,255,255,.16);border-radius:9px;padding:6px 11px;display:inline-block}
 .pkgcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
 .pkgcard .kind{display:inline-block;font-size:11px!important;font-weight:700;color:#fff;background:var(--primary);border-radius:999px;padding:3px 10px}
 .pkgcard .pname{font-size:17px!important;font-weight:800;color:var(--primary);margin:8px 0 2px;line-height:1.5}
@@ -389,11 +390,11 @@ function oldPkgCard(p){
   </div>`;
 }
 function pkgPage(){
-  return `<div class="pkghero"><b>باقات التحاليل</b><div class="pkghero-s">٩ باقات بسعر واحد، أوفر من سعر التحاليل لوحدها. الباقات موجودة في كل الفروع، والعرض ساري لحد إشعار آخر.</div></div>`
+  return `<div class="pkghero"><b>باقات التحاليل</b><div class="pkghero-s">٩ باقات بسعر واحد، أوفر من سعر التحاليل لوحدها. الباقات موجودة في كل الفروع، والعرض ساري لحد إشعار آخر.</div><div class="pkghero-n">سعر الباقة نهائي ومش داخل في أي خصم آخر.</div></div>`
   + PKGS.map(pkgCard).join('')
   + `<div class="pkgdiv"><b>باقات تانية متاحة</b><span>سارية لحد إشعار آخر</span></div>`
   + OLD_PKGS.map(oldPkgCard).join('')
-  + `<div class="card"><b>ملاحظة</b><div class="note">الأسعار بالجنيه المصري، والباقات في كل الفروع. سعر الباقة للتحاليل المكتوبة فيها مرة واحدة، وأي تحليل برّا الباقة بيتحسب بسعره العادي.</div></div>`;
+  + `<div class="card"><b>ملاحظة</b><div class="note">الأسعار بالجنيه المصري، والباقات في كل الفروع. سعر الباقة نهائي ومش داخل في أي خصم آخر. سعر الباقة للتحاليل المكتوبة فيها مرة واحدة، وأي تحليل برّا الباقة بيتحسب بسعره العادي.</div></div>`;
 }
 function pkgStrip(){
   return `<div class="card pstrip-card"><div class="pstrip-h"><b>الباقات</b><a href="#/offers">كل الباقات ›</a></div>`
