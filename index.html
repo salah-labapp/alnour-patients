@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e0218a">
+<meta name="theme-color" content="#3B1B6B">
 
 <title>معامل النور الطبية</title>
 <link rel="stylesheet" href="bg.css"><link rel="stylesheet" href="slider.css"><link rel="stylesheet" href="slider2.css"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#fff7fb;color:#2a1237;padding-bottom:70px}
@@ -407,7 +407,7 @@ ${pkgStrip()}<div class="grid"><a class="big" href="#/prices"><span><svg viewBox
 <button class="btn sharebtn" id="shareapp" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك التطبيق مع أصحابك وأهلك</button><div class="ok" id="sharemsg"></div><a class="btn alt" href="#/feedback">قيّم المعمل وشاركنا رأيك</a><a class="btn alt" href="tel:${L.phone}">اتصل ${L.phone}</a><a class="btn yt" href="https://www.youtube.com/@AlNourLabs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>قناتنا على يوتيوب</a><a class="btn fb" href="https://www.facebook.com/profile.php?id=100088356564752" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.5V21z"/></svg>تابعنا على فيسبوك</a><a class="btn alt" href="https://salah-labapp.github.io/alnour-site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-inline-end:8px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>زور موقعنا الإلكتروني</a>`,
 '/prices':()=>{
  return `<a class="btn" href="#/offers" style="margin:0 0 12px">شوف الباقات والعروض (٩ باقات بسعر واحد)</a><div class="qwrap"><input id="q" type="search" placeholder="ابحث بالعربي أو بالإنجليزي..." value="${esc(state.q)}" autocomplete="off"><button type="button" class="qx" id="qx" aria-label="مسح البحث" ${state.q.trim()?'':'hidden'}>✕</button></div>
-<div class="card" id="list"></div><div id="selbar"></div>`},
+<div class="card" id="list"></div><div id="selbar"></div><a class="btn" href="#" onclick="return waShare()" style="margin:12px 0 0">شارك التطبيق على واتساب</a>`},
 '/offers':()=>pkgPage(),
 '/book':()=>`<div class="card"><label>الاسم</label><input id="bn" placeholder="اسمك"><label>التاريخ</label><input id="bd" type="date"><label>الساعة المناسبة (المعمل مفتوح من 8 صباحًا حتى 10 مساءً، والجمعة إجازة)</label><select id="bt"></select>
 <label>ملاحظات (اختياري)</label><textarea id="bnote" rows="2" placeholder="مثال: تحليل صائم، زيارة منزلية..."></textarea>
@@ -448,6 +448,7 @@ function renderList(){const qRaw=state.q.trim(),q=qRaw.toLowerCase();
    if(ph.length)rows=ph}}
  $('#list').innerHTML=rows.length?rows.map(t=>`<div class="row"><div><div dir="auto">${esc(t.name)}</div>${t.ar?`<div class="arn" dir="rtl">${esc(t.ar)}</div>`:''}<div class="cat" dir="auto">${t.cat?'العينة: '+esc(t.cat):''}</div></div><div><span class="price">${priceText(t.price)}</span> <button type="button" class="add ${state.sel.has(t.id)?'on':''}" data-id="${t.id}">${state.sel.has(t.id)?'✓':'+'}</button></div></div>`).join(''):'<p class="note">مفيش تحليل بالاسم ده. اسأل المعمل على واتساب.</p>';
  $('#selbar').innerHTML=selbarHtml();}
+function waShare(){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/wa-share',event:true})}catch(e){}const u=location.href.split('#')[0].split('?')[0]+'?src=wa-share';const t='جرّب تطبيق '+L.name+': أسعار التحاليل وحجز الميعاد من الموبايل.';window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank');return false}
 function shareApp(){const url=location.href.split('#')[0].split('?')[0]+'?src=share';try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/share-click',event:true})}catch(e){}const text='جرّب تطبيق '+L.name+': أسعار التحاليل، حجز موعد، وإرسال الروشتة من الموبايل.';
  const m=document.getElementById('sharemsg');
  if(navigator.share){navigator.share({title:L.name,text:text,url:url}).catch(()=>{});return}
